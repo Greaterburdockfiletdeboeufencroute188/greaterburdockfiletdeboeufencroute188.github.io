@@ -1,0 +1,33 @@
+# Billa Cherish: personal website
+
+My personal website: https://persive07.github.io
+
+Built from the [Magic UI portfolio template](https://github.com/magicuidesign/portfolio) (MIT), changed into a one-page static site for GitHub Pages.
+
+## Editing the content
+
+All the text on the site lives in **`src/data/resume.tsx`**: about, interests, experience, academics, hobbies and contact links. Edit that file, commit, and push. The site rebuilds and goes live in about two minutes.
+
+Images live in `public/`:
+
+| File | Used for |
+| --- | --- |
+| `me.jpg` | Profile photo (square works best). Until it's added, the site shows the initials "BC". |
+| `iitg.png` | IIT Guwahati logo |
+| `btp-poster.jpg` | Poster preview in the thesis entry |
+| `btp-poster.pdf` | Full poster that opens when you click the preview |
+
+To add a logo for Google or Hanyang University, put an image in `public/` and set `logoUrl: "/your-file.png"` on that entry.
+
+## Publishing
+
+`.github/workflows/deploy.yml` builds the site with `pnpm build` (a static export into `out/`) and publishes it to GitHub Pages on every push to `main`.
+
+One-time setup: in the repository, go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
+
+## Running it locally (optional)
+
+```bash
+pnpm install
+pnpm dev      # http://localhost:3000
+```
