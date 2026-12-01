@@ -6,18 +6,19 @@ Built from the [Magic UI portfolio template](https://github.com/magicuidesign/po
 
 ## Editing the content
 
-All the text on the site lives in **`src/data/resume.tsx`**: about, interests, experience, academics, hobbies and contact links. Edit that file, commit, and push. The site rebuilds and goes live in about two minutes.
+All the text on the site lives in **`src/data/resume.tsx`**: about, interests, experience, academics, projects, hobbies and links. Edit that file, commit, and push. The site rebuilds and goes live in about two minutes.
 
 Images live in `public/`:
 
 | File | Used for |
 | --- | --- |
-| `me.jpg` | Profile photo (square works best). Until it's added, the site shows the initials "BC". |
-| `iitg.png` | IIT Guwahati logo |
-| `btp-poster.jpg` | Poster preview in the thesis entry |
+| `me.jpeg` | Profile photo (square, 800 px) |
+| `iitg.png`, `google.svg`, `hanyang.png` | Logos in Experience and Academics |
+| `btp-poster.jpg` | Poster image on the thesis project card |
+| `code-for-good.jpg` | Photo on the Code for Good project card |
 | `btp-poster.pdf` | Full poster that opens when you click the preview |
 
-To add a logo for Google or Hanyang University, put an image in `public/` and set `logoUrl: "/your-file.png"` on that entry.
+To change a logo, put an image in `public/` and set `logoUrl: "/your-file.png"` on that entry.
 
 ## Publishing
 

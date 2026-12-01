@@ -4,14 +4,14 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { LogoImage } from "@/components/logo-image";
 import { DATA } from "@/data/resume";
 import Markdown from "react-markdown";
-import ContactSection from "@/components/section/contact-section";
+import ProjectsSection from "@/components/section/projects-section";
 import WorkSection from "@/components/section/work-section";
 import { ArrowUpRight } from "lucide-react";
 
 const BLUR_FADE_DELAY = 0.04;
 
 const CHIP_CLASS =
-  "border bg-background border-border ring-2 ring-border/20 rounded-xl h-8 w-fit px-4 flex items-center gap-2 text-foreground text-sm font-medium";
+  "border bg-background border-border ring-2 ring-border/20 rounded-xl min-h-8 py-1 w-fit px-4 flex flex-wrap items-center gap-x-2 text-foreground text-sm font-medium";
 
 export default function Page() {
   return (
@@ -24,13 +24,22 @@ export default function Page() {
                 delay={BLUR_FADE_DELAY}
                 className="text-3xl font-semibold tracking-tighter sm:text-4xl lg:text-5xl"
                 yOffset={8}
-                text={`Hi, I'm ${DATA.firstName} 👋`}
+                text={`Hi, I'm ${DATA.firstName}`}
               />
               <BlurFadeText
                 className="text-muted-foreground max-w-[600px] md:text-lg lg:text-xl"
                 delay={BLUR_FADE_DELAY}
                 text={DATA.description}
               />
+              <BlurFade delay={BLUR_FADE_DELAY * 2} className="mt-2">
+                <span className="group inline-flex w-fit items-center gap-2 rounded-full border bg-background px-3 py-1 text-xs font-medium text-foreground shadow-sm ring-2 ring-border/20 transition-colors hover:bg-muted">
+                  <span className="relative flex size-2">
+                    <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500 opacity-60" />
+                    <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
+                  </span>
+                  {DATA.badge}
+                </span>
+              </BlurFade>
             </div>
             <BlurFade delay={BLUR_FADE_DELAY} className="order-1 md:order-2">
               <Avatar className="size-24 md:size-32 border rounded-full shadow-lg ring-4 ring-muted">
@@ -101,6 +110,7 @@ export default function Page() {
                       src={education.logoUrl}
                       alt={education.school}
                       fallback={education.logoText}
+                      fill={education.logoFill}
                     />
                     <div className="flex-1 min-w-0 flex flex-col gap-1">
                       <div className="font-semibold leading-none flex items-center gap-2">
@@ -154,9 +164,15 @@ export default function Page() {
         </div>
       </section>
 
+      <section id="projects">
+        <BlurFade delay={BLUR_FADE_DELAY * 11}>
+          <ProjectsSection />
+        </BlurFade>
+      </section>
+
       <section id="hobbies">
         <div className="flex min-h-0 flex-col gap-y-4">
-          <BlurFade delay={BLUR_FADE_DELAY * 11}>
+          <BlurFade delay={BLUR_FADE_DELAY * 15}>
             <h2 className="text-xl font-bold">Hobbies &amp; Interests</h2>
           </BlurFade>
           <div className="flex flex-wrap gap-2">
@@ -174,7 +190,7 @@ export default function Page() {
               return (
                 <BlurFade
                   key={hobby.name}
-                  delay={BLUR_FADE_DELAY * 12 + id * 0.05}
+                  delay={BLUR_FADE_DELAY * 16 + id * 0.05}
                 >
                   {hobby.href ? (
                     <a
@@ -193,12 +209,6 @@ export default function Page() {
             })}
           </div>
         </div>
-      </section>
-
-      <section id="contact">
-        <BlurFade delay={BLUR_FADE_DELAY * 14}>
-          <ContactSection />
-        </BlurFade>
       </section>
     </main>
   );

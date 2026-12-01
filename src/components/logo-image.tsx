@@ -20,11 +20,14 @@ export function LogoImage({
   src,
   alt,
   fallback,
+  fill = false,
 }: {
   src?: string;
   alt: string;
   /** Text shown when there is no image; defaults to the initials of `alt`. */
   fallback?: string;
+  /** Let a round logo fill the whole circle (no inner padding). */
+  fill?: boolean;
 }) {
   const [imageError, setImageError] = useState(false);
 
@@ -46,7 +49,11 @@ export function LogoImage({
     <img
       src={src}
       alt={alt}
-      className={cn(BASE, "p-1 overflow-hidden object-contain bg-white")}
+      className={cn(
+        BASE,
+        "overflow-hidden object-contain bg-white",
+        fill ? "p-0" : "p-1.5"
+      )}
       onError={() => setImageError(true)}
     />
   );

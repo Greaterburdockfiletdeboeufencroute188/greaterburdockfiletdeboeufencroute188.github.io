@@ -1,6 +1,6 @@
-import type { ComponentType } from "react";
+import type { ComponentType, ReactNode } from "react";
 import { Icons } from "@/components/icons";
-import { HomeIcon } from "lucide-react";
+import { FileTextIcon, HomeIcon } from "lucide-react";
 
 // ---------------------------------------------------------------------------
 // Everything on the website comes from this one file.
@@ -20,21 +20,15 @@ export interface Experience {
   id: string;
   org: string;
   title: string;
-  /** Optional extra line under the title, e.g. the supervisor. */
-  subtitle?: string;
   location?: string;
   dates: string;
   /** Image in /public, shown as a round logo. Initials are shown if missing. */
   logoUrl?: string;
+  /** Let a round logo fill the whole circle instead of sitting inside padding. */
+  logoFill?: boolean;
   /** Short text shown in the round badge when there is no logo image. */
   logoText?: string;
   description: string;
-  /** Optional preview image (e.g. a poster) that links to `media.href`. */
-  media?: {
-    imageUrl: string;
-    href: string;
-    label: string;
-  };
 }
 
 export interface Education {
@@ -42,11 +36,25 @@ export interface Education {
   school: string;
   href?: string;
   logoUrl?: string;
-  /** Short text shown in the round badge when there is no logo image. */
+  logoFill?: boolean;
   logoText?: string;
   /** One line per degree / result. */
   lines: string[];
   dates: string;
+}
+
+export interface Project {
+  title: string;
+  dates: string;
+  description: string;
+  tags: string[];
+  /** Main link of the card (image and arrow). */
+  href: string;
+  /** Image in /public shown at the top of the card. */
+  image: string;
+  /** Which part of the image stays visible when it is cropped. */
+  imagePosition?: "top" | "center";
+  links: { type: string; href: string; icon: ReactNode }[];
 }
 
 export interface Hobby {
@@ -61,6 +69,8 @@ export const DATA: {
   initials: string;
   url: string;
   description: string;
+  /** Small badge shown under the description. */
+  badge: string;
   summary: string;
   avatarUrl: string;
   interests: string[];
@@ -71,6 +81,7 @@ export const DATA: {
   };
   work: Experience[];
   education: Education[];
+  projects: Project[];
   hobbies: Hobby[];
 } = {
   name: "Billa Cherish",
@@ -79,10 +90,10 @@ export const DATA: {
   url: "https://persive07.github.io",
   description:
     "Data Science & AI undergrad at IIT Guwahati. Previously a Software Engineering Intern at Google.",
+  badge: "Incoming AI @ HP",
   summary:
-    "I'm a final-year B.Tech student in Data Science and Artificial Intelligence at IIT Guwahati, with a minor in Computer Science and Engineering. I enjoy work where machine learning meets solid engineering: from backend infrastructure at [Google](#work), to fuzzy clustering research at [Hanyang University](#work) in Seoul, to multimodal deepfake detection for my [bachelor thesis](#work).",
-  // Put your photo in /public with this exact name (a square image works best).
-  avatarUrl: "/me.jpg",
+    "I'm a final-year B.Tech student in Data Science and Artificial Intelligence at IIT Guwahati, with a minor in Computer Science and Engineering. I enjoy work where machine learning meets solid engineering: from backend infrastructure at [Google](#work), to fuzzy clustering research at [Hanyang University](#work) in Seoul, to multimodal deepfake detection for my [bachelor thesis](#projects).",
+  avatarUrl: "/me.jpeg",
   interests: [
     "Computer Vision",
     "Machine Learning",
@@ -120,17 +131,12 @@ export const DATA: {
       id: "btp",
       org: "Bachelor Thesis, IIT Guwahati",
       title: "Multimodal Deepfake Detection on Unseen Generators",
-      subtitle: "Under Dr. Prashant W. Patil",
       location: "Guwahati, India",
-      dates: "2026",
+      dates: "Aug 2026 – Present",
       logoUrl: "/iitg.png",
+      logoFill: true,
       description:
-        "Detecting audio-visual talking-head deepfakes made by generators that never appear in training (Omni-Fake benchmark). I built a lightweight detector on frozen CLIP, DINOv3 and WavLM encoders that fuses appearance scores with a face–voice consistency score. It reaches 94.52% accuracy on the out-of-distribution split, ahead of the 11B-parameter Omni-Fake-R1 (86.52%) with 40× fewer parameters.",
-      media: {
-        imageUrl: "/btp-poster.jpg",
-        href: "/btp-poster.pdf",
-        label: "View poster",
-      },
+        "Researching how to build a lightweight detector for multimodal deepfakes that works on unseen generators, under Dr. Prashant W. Patil.",
     },
     {
       id: "google",
@@ -138,16 +144,18 @@ export const DATA: {
       title: "Software Engineering Intern, Workspace Platforms",
       location: "Bengaluru, India",
       dates: "May 2026 – Jul 2026",
+      logoUrl: "/google.svg",
       description:
         "Migrated the internal notification infrastructure to a centralized API endpoint. I created a new gRPC API, refactored legacy event handlers into a single routing layer, and added security policies and telemetry, cutting incoming traffic by 85% while preserving low-level event handling. I also wrote the production test plan and end-to-end integration tests, and shipped the migration and deprecation safely behind feature flags.",
     },
     {
       id: "hanyang",
       org: "Hanyang University",
-      title: "Research Intern",
-      subtitle: "Under Prof. Frank C.-H. Rhee",
+      title: "Research Intern, under Prof. Frank C.-H. Rhee",
       location: "Seoul, South Korea",
       dates: "Dec 2025 – Jan 2026",
+      logoUrl: "/hanyang.png",
+      logoFill: true,
       description:
         "Developed a novel multi-dimensional Interval Type-2 Fuzzy C-Means algorithm to handle uncertainty in high-dimensional data. I extended the EIASC algorithm with random projections for type reduction and engineered a symmetry-breaking mechanism to escape saddle points. It reduced time complexity while reaching 83.45% accuracy on the 60-D Sonar dataset and up to 99.33% in image segmentation.",
     },
@@ -159,25 +167,49 @@ export const DATA: {
       school: "Indian Institute of Technology Guwahati",
       href: "https://www.iitg.ac.in",
       logoUrl: "/iitg.png",
+      logoFill: true,
       lines: [
         "B.Tech in Data Science and Artificial Intelligence · CGPA 9.28",
         "Minor in Computer Science and Engineering · CGPA 9.75",
       ],
       dates: "2023 – Present",
     },
+  ],
+
+  projects: [
     {
-      id: "class-12",
-      school: "Senior Secondary (Class XII)",
-      logoText: "XII",
-      lines: ["TSBIE · 96.8%"],
-      dates: "2023",
+      title: "Multimodal Deepfake Detection on Unseen Generators",
+      dates: "Aug 2026 – Present · Bachelor Thesis",
+      description:
+        "A lightweight detector for audio-visual talking-head deepfakes, built on frozen CLIP, DINOv3 and WavLM encoders. It combines appearance cues with a face–voice consistency score and reaches 94.52% accuracy on generators it never saw in training, ahead of the 11B-parameter Omni-Fake-R1 (86.52%) with 40× fewer parameters.",
+      tags: ["Multimodal Learning", "Computer Vision", "CLIP", "DINOv3", "WavLM"],
+      href: "/btp-poster.pdf",
+      image: "/btp-poster.jpg",
+      imagePosition: "top",
+      links: [
+        {
+          type: "Poster",
+          href: "/btp-poster.pdf",
+          icon: <FileTextIcon className="size-3" />,
+        },
+      ],
     },
     {
-      id: "class-10",
-      school: "Secondary (Class X)",
-      logoText: "X",
-      lines: ["TSBSE · 95.0%"],
-      dates: "2021",
+      title: "J.P. Morgan Code for Good 2025: 1st Place",
+      dates: "2025 · Hackathon",
+      description:
+        "Won first place at JPMorganChase's 24-hour Code for Good hackathon. Working with VisionSpring Foundation, a non-profit that brings affordable eyeglasses to underserved communities, our team built an MVP with centralized beneficiary data, inventory tracking with low-stock alerts, an impact dashboard, unified reporting and a chatbot for quick insights.",
+      tags: ["React", "TypeScript", "Node.js", "Express", "MongoDB", "Tailwind CSS"],
+      href: "https://www.linkedin.com/feed/update/urn:li:activity:7350966553716101120/",
+      image: "/code-for-good.jpg",
+      imagePosition: "center",
+      links: [
+        {
+          type: "LinkedIn post",
+          href: "https://www.linkedin.com/feed/update/urn:li:activity:7350966553716101120/",
+          icon: <Icons.linkedin className="size-3" />,
+        },
+      ],
     },
   ],
 
@@ -187,5 +219,9 @@ export const DATA: {
       detail: "Codeforces Specialist",
       href: "https://codeforces.com/profile/persive_007",
     },
+    { name: "Travelling and exploring new places" },
+    { name: "Watching cricket, football and Formula 1" },
+    { name: "Playing different sports" },
+    { name: "Trying out different cuisines" },
   ],
 };
