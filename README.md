@@ -12,7 +12,7 @@ Images live in `public/`:
 
 | File | Used for |
 | --- | --- |
-| `me.jpeg` | Profile photo (resized to 1000 px wide, not cropped) |
+| `me.jpeg` | Profile photo (square, 900 px) |
 | `iitg.png`, `google.svg`, `hanyang.png` | Logos in Experience and Academics |
 | `btp-poster.jpg` | Poster image on the thesis project card |
 | `code-for-good.jpg` | Photo on the Code for Good project card |

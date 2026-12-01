@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     siteName: `${DATA.name}`,
     locale: "en_US",
     type: "website",
-    images: [{ url: DATA.avatarUrl, width: 1000, height: 964, alt: DATA.name }],
+    images: [{ url: DATA.avatarUrl, width: 900, height: 900, alt: DATA.name }],
   },
   robots: {
     index: true,
