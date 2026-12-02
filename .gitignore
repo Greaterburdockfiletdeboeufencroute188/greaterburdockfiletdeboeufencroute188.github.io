@@ -38,3 +38,7 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 .content-collections
+
+# Original photos (they contain location data); processed copies live in public/photos
+pics/
+.DS_Store

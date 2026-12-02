@@ -5,6 +5,7 @@ import { LogoImage } from "@/components/logo-image";
 import { DATA } from "@/data/resume";
 import Markdown from "react-markdown";
 import ProjectsSection from "@/components/section/projects-section";
+import PhotosSection from "@/components/section/photos-section";
 import WorkSection from "@/components/section/work-section";
 import { ArrowUpRight } from "lucide-react";
 
@@ -209,6 +210,12 @@ export default function Page() {
             })}
           </div>
         </div>
+      </section>
+
+      <section id="photos">
+        <BlurFade delay={BLUR_FADE_DELAY * 17}>
+          <PhotosSection />
+        </BlurFade>
       </section>
     </main>
   );

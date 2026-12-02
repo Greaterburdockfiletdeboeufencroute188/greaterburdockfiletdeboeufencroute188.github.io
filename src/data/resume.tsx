@@ -57,6 +57,18 @@ export interface Project {
   links: { type: string; href: string; icon: ReactNode }[];
 }
 
+export interface Photo {
+  src: string;
+  alt: string;
+  /**
+   * Where the photo goes on wider screens: one of the three columns, or
+   * "wide" for the full-width strip under them.
+   */
+  column: 1 | 2 | 3 | "wide";
+  /** Shape of the tile. The photo is cropped to fit it. */
+  shape: "square" | "portrait" | "landscape" | "wide";
+}
+
 export interface Hobby {
   name: string;
   detail?: string;
@@ -83,6 +95,8 @@ export const DATA: {
   education: Education[];
   projects: Project[];
   hobbies: Hobby[];
+  photosHeading: string;
+  photos: Photo[];
 } = {
   name: "Billa Cherish",
   firstName: "Cherish",
@@ -220,8 +234,22 @@ export const DATA: {
       href: "https://codeforces.com/profile/persive_007",
     },
     { name: "Travelling and exploring new places" },
+    { name: "Nature photography" },
     { name: "Watching cricket, football and Formula 1" },
     { name: "Playing different sports" },
     { name: "Trying out different cuisines" },
+  ],
+
+  photosHeading: "My Recent Travels",
+  // Columns line up best when columns 1 and 3 each have two "square" photos
+  // and column 2 has one "portrait" photo above one "landscape" photo.
+  photos: [
+    { src: "/photos/snowy-park.jpg", alt: "Snow-covered park on a sunny winter day", column: 1, shape: "square" },
+    { src: "/photos/winter-grass.jpg", alt: "Dry winter grass under bare trees", column: 1, shape: "square" },
+    { src: "/photos/frozen-waterfall.jpg", alt: "Frozen waterfall between rocky cliffs", column: 2, shape: "portrait" },
+    { src: "/photos/lantern-stream.jpg", alt: "Glowing lanterns reflected in a stream at night", column: 2, shape: "landscape" },
+    { src: "/photos/red-maple.jpg", alt: "Red autumn maple against a blue sky", column: 3, shape: "square" },
+    { src: "/photos/lake-houseboats.jpg", alt: "Houseboats on a lake lined with palm trees", column: 3, shape: "square" },
+    { src: "/photos/beach-rider.jpg", alt: "A horse rider crossing a wide sandy beach", column: "wide", shape: "wide" },
   ],
 };
